@@ -2324,8 +2324,8 @@
     }
 
     function getGoogleSheetUrl() {
-      return localStorage.getItem(STORAGE_KEY_GSHEET) || DEFAULT_GOOGLE_SHEETS_URL || '';
-    }
+  return DEFAULT_GOOGLE_SHEETS_URL;
+}
 
     function loadSavedGoogleSheetUrl() {
       const activeUrl = getGoogleSheetUrl();
