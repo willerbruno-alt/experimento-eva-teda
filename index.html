@@ -2008,11 +2008,12 @@
         timestamp: new Date().toISOString()
       });
 
+      // Na condição de pagamento (perda), a direção do ajuste é invertida.
       if (escolha === "atrasado") {
-        valorImediato += ajuste;
+        valorImediato += condition === 'perda' ? -ajuste : ajuste;
       }
       if (escolha === "imediato") {
-        valorImediato -= ajuste;
+        valorImediato += condition === 'perda' ? ajuste : -ajuste;
       }
 
       ajuste = ajuste / 2;
